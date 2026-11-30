@@ -1,0 +1,321 @@
+{
+    "name": "@fs-ddiestra/dfs-sdk-typescript",
+    "type": "commonjs",
+    "main": "./dist/cjs/index.js",
+    "module": "./dist/esm/index.mjs",
+    "types": "./dist/cjs/index.d.ts",
+    "exports": {
+        ".": {
+            "import": {
+                "types": "./dist/esm/index.d.mts",
+                "default": "./dist/esm/index.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/index.d.ts",
+                "default": "./dist/cjs/index.js"
+            },
+            "default": "./dist/cjs/index.js"
+        },
+        "./accounts": {
+            "import": {
+                "types": "./dist/esm/api/resources/accounts/exports.d.mts",
+                "default": "./dist/esm/api/resources/accounts/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/accounts/exports.d.ts",
+                "default": "./dist/cjs/api/resources/accounts/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/accounts/exports.js"
+        },
+        "./coupons": {
+            "import": {
+                "types": "./dist/esm/api/resources/coupons/exports.d.mts",
+                "default": "./dist/esm/api/resources/coupons/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/coupons/exports.d.ts",
+                "default": "./dist/cjs/api/resources/coupons/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/coupons/exports.js"
+        },
+        "./events": {
+            "import": {
+                "types": "./dist/esm/api/resources/events/exports.d.mts",
+                "default": "./dist/esm/api/resources/events/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/events/exports.d.ts",
+                "default": "./dist/cjs/api/resources/events/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/events/exports.js"
+        },
+        "./invoices": {
+            "import": {
+                "types": "./dist/esm/api/resources/invoices/exports.d.mts",
+                "default": "./dist/esm/api/resources/invoices/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/invoices/exports.d.ts",
+                "default": "./dist/cjs/api/resources/invoices/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/invoices/exports.js"
+        },
+        "./orders": {
+            "import": {
+                "types": "./dist/esm/api/resources/orders/exports.d.mts",
+                "default": "./dist/esm/api/resources/orders/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/orders/exports.d.ts",
+                "default": "./dist/cjs/api/resources/orders/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/orders/exports.js"
+        },
+        "./products": {
+            "import": {
+                "types": "./dist/esm/api/resources/products/exports.d.mts",
+                "default": "./dist/esm/api/resources/products/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/products/exports.d.ts",
+                "default": "./dist/cjs/api/resources/products/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/products/exports.js"
+        },
+        "./quotes": {
+            "import": {
+                "types": "./dist/esm/api/resources/quotes/exports.d.mts",
+                "default": "./dist/esm/api/resources/quotes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/quotes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/quotes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/quotes/exports.js"
+        },
+        "./returns": {
+            "import": {
+                "types": "./dist/esm/api/resources/returns/exports.d.mts",
+                "default": "./dist/esm/api/resources/returns/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/returns/exports.d.ts",
+                "default": "./dist/cjs/api/resources/returns/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/returns/exports.js"
+        },
+        "./subscriptions": {
+            "import": {
+                "types": "./dist/esm/api/resources/subscriptions/exports.d.mts",
+                "default": "./dist/esm/api/resources/subscriptions/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/subscriptions/exports.d.ts",
+                "default": "./dist/cjs/api/resources/subscriptions/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/subscriptions/exports.js"
+        },
+        "./webhooks": {
+            "import": {
+                "types": "./dist/esm/api/resources/webhooks/exports.d.mts",
+                "default": "./dist/esm/api/resources/webhooks/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/webhooks/exports.d.ts",
+                "default": "./dist/cjs/api/resources/webhooks/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/webhooks/exports.js"
+        },
+        "./coupons/codes": {
+            "import": {
+                "types": "./dist/esm/api/resources/coupons/resources/codes/exports.d.mts",
+                "default": "./dist/esm/api/resources/coupons/resources/codes/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/coupons/resources/codes/exports.d.ts",
+                "default": "./dist/cjs/api/resources/coupons/resources/codes/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/coupons/resources/codes/exports.js"
+        },
+        "./data": {
+            "import": {
+                "types": "./dist/esm/api/resources/data/exports.d.mts",
+                "default": "./dist/esm/api/resources/data/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/data/exports.d.ts",
+                "default": "./dist/cjs/api/resources/data/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/data/exports.js"
+        },
+        "./data/v1": {
+            "import": {
+                "types": "./dist/esm/api/resources/data/resources/v1/exports.d.mts",
+                "default": "./dist/esm/api/resources/data/resources/v1/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/data/resources/v1/exports.d.ts",
+                "default": "./dist/cjs/api/resources/data/resources/v1/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/data/resources/v1/exports.js"
+        },
+        "./data/v1/jobs": {
+            "import": {
+                "types": "./dist/esm/api/resources/data/resources/v1/resources/jobs/exports.d.mts",
+                "default": "./dist/esm/api/resources/data/resources/v1/resources/jobs/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/data/resources/v1/resources/jobs/exports.d.ts",
+                "default": "./dist/cjs/api/resources/data/resources/v1/resources/jobs/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/data/resources/v1/resources/jobs/exports.js"
+        },
+        "./data/v1/util": {
+            "import": {
+                "types": "./dist/esm/api/resources/data/resources/v1/resources/util/exports.d.mts",
+                "default": "./dist/esm/api/resources/data/resources/v1/resources/util/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/data/resources/v1/resources/util/exports.d.ts",
+                "default": "./dist/cjs/api/resources/data/resources/v1/resources/util/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/data/resources/v1/resources/util/exports.js"
+        },
+        "./data/v1/downloads": {
+            "import": {
+                "types": "./dist/esm/api/resources/data/resources/v1/resources/downloads/exports.d.mts",
+                "default": "./dist/esm/api/resources/data/resources/v1/resources/downloads/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/data/resources/v1/resources/downloads/exports.d.ts",
+                "default": "./dist/cjs/api/resources/data/resources/v1/resources/downloads/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/data/resources/v1/resources/downloads/exports.js"
+        },
+        "./products/offers": {
+            "import": {
+                "types": "./dist/esm/api/resources/products/resources/offers/exports.d.mts",
+                "default": "./dist/esm/api/resources/products/resources/offers/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/products/resources/offers/exports.d.ts",
+                "default": "./dist/cjs/api/resources/products/resources/offers/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/products/resources/offers/exports.js"
+        },
+        "./products/price": {
+            "import": {
+                "types": "./dist/esm/api/resources/products/resources/price/exports.d.mts",
+                "default": "./dist/esm/api/resources/products/resources/price/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/products/resources/price/exports.d.ts",
+                "default": "./dist/cjs/api/resources/products/resources/price/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/products/resources/price/exports.js"
+        },
+        "./subscriptions/coterm": {
+            "import": {
+                "types": "./dist/esm/api/resources/subscriptions/resources/coterm/exports.d.mts",
+                "default": "./dist/esm/api/resources/subscriptions/resources/coterm/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/subscriptions/resources/coterm/exports.d.ts",
+                "default": "./dist/cjs/api/resources/subscriptions/resources/coterm/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/subscriptions/resources/coterm/exports.js"
+        },
+        "./subscriptions/proformaInvoice": {
+            "import": {
+                "types": "./dist/esm/api/resources/subscriptions/resources/proformaInvoice/exports.d.mts",
+                "default": "./dist/esm/api/resources/subscriptions/resources/proformaInvoice/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/subscriptions/resources/proformaInvoice/exports.d.ts",
+                "default": "./dist/cjs/api/resources/subscriptions/resources/proformaInvoice/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/subscriptions/resources/proformaInvoice/exports.js"
+        },
+        "./subscriptions/cancelSurvey": {
+            "import": {
+                "types": "./dist/esm/api/resources/subscriptions/resources/cancelSurvey/exports.d.mts",
+                "default": "./dist/esm/api/resources/subscriptions/resources/cancelSurvey/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/exports.d.ts",
+                "default": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/exports.js"
+        },
+        "./subscriptions/cancelSurvey/response": {
+            "import": {
+                "types": "./dist/esm/api/resources/subscriptions/resources/cancelSurvey/resources/response/exports.d.mts",
+                "default": "./dist/esm/api/resources/subscriptions/resources/cancelSurvey/resources/response/exports.mjs"
+            },
+            "require": {
+                "types": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/resources/response/exports.d.ts",
+                "default": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/resources/response/exports.js"
+            },
+            "default": "./dist/cjs/api/resources/subscriptions/resources/cancelSurvey/resources/response/exports.js"
+        },
+        "./package.json": "./package.json"
+    },
+    "files": [
+        "dist",
+        "reference.md",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "format": "biome format --write --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "format:check": "biome format --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "lint": "biome lint --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "lint:fix": "biome lint --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "check": "biome check --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "check:fix": "biome check --fix --unsafe --skip-parse-errors --no-errors-on-unmatched --max-diagnostics=none",
+        "build": "pnpm build:cjs && pnpm build:esm",
+        "build:cjs": "tsc --project ./tsconfig.cjs.json",
+        "build:esm": "tsc --project ./tsconfig.esm.json && node scripts/rename-to-esm-files.js dist/esm",
+        "test": "vitest",
+        "test:unit": "vitest --project unit",
+        "test:wire": "vitest --project wire"
+    },
+    "dependencies": {},
+    "devDependencies": {
+        "webpack": "^5.105.4",
+        "ts-loader": "^9.5.4",
+        "vitest": "^4.1.1",
+        "msw": "2.11.2",
+        "@types/node": "^20.0.0",
+        "typescript": "~5.9.3",
+        "@biomejs/biome": "2.4.10",
+        "semantic-release": "^24.2.0",
+        "@semantic-release/changelog": "^6.0.3",
+        "@semantic-release/commit-analyzer": "^13.0.0",
+        "@semantic-release/git": "^10.0.1",
+        "@semantic-release/github": "^11.0.0",
+        "@semantic-release/release-notes-generator": "^14.0.1"
+    },
+    "browser": {
+        "fs": false,
+        "os": false,
+        "path": false,
+        "stream": false,
+        "crypto": false
+    },
+    "packageManager": "pnpm@10.33.0",
+    "engines": {
+        "node": ">=20"
+    },
+    "sideEffects": false,
+    "description": "TypeScript SDK for the FastSpring REST API",
+    "license": "Apache-2.0",
+    "publishConfig": {
+        "access": "public"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fastspring-ddiestra/fastspring-typescript-sdk.git"
+    },
+    "version": "1.0.0"
+}

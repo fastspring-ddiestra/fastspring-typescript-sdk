@@ -1,0 +1,40 @@
+{
+    "cliVersion": "5.229.0",
+    "generatorName": "fernapi/fern-typescript-sdk",
+    "generatorVersion": "3.107.2",
+    "generatorConfig": {
+        "namespaceExport": "FastSpring",
+        "skipResponseValidation": true,
+        "allowCustomFetcher": true,
+        "packageManager": "pnpm",
+        "testFramework": "vitest",
+        "linter": "biome",
+        "formatter": "biome",
+        "packageJson": {
+            "description": "TypeScript SDK for the FastSpring REST API",
+            "license": "Apache-2.0",
+            "publishConfig": {
+                "access": "public"
+            },
+            "repository": {
+                "type": "git",
+                "url": "https://github.com/fastspring-ddiestra/fastspring-typescript-sdk"
+            },
+            "engines": {
+                "node": ">=20"
+            }
+        },
+        "extraDevDependencies": {
+            "semantic-release": "^24.2.0",
+            "@semantic-release/changelog": "^6.0.3",
+            "@semantic-release/commit-analyzer": "^13.0.0",
+            "@semantic-release/git": "^10.0.1",
+            "@semantic-release/github": "^11.0.0",
+            "@semantic-release/release-notes-generator": "^14.0.1"
+        }
+    },
+    "originGitCommit": "23791a41afe603d97e4744526dbdb5e511c196aa",
+    "originGitCommitIsDirty": true,
+    "invokedBy": "manual",
+    "requestedVersion": "1.0.0"
+}
