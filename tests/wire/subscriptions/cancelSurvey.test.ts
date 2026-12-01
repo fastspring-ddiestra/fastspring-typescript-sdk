@@ -38,6 +38,14 @@ describe("CancelSurveyClient", () => {
                 },
                 { id: "7", name: "other", displayName: "Other", enabled: true, description: "Other" },
             ],
+            cancelSurvey: {
+                reasonId: "6",
+                name: "alternative",
+                displayName: "Alternative",
+                description: "I switched to a different product or needed missing features.",
+                feedbackText: "Switching to a competitor with better integration.",
+                lang: "en",
+            },
         };
 
         server
@@ -70,6 +78,15 @@ describe("CancelSurveyClient", () => {
                 subscriptionId: "1abc2DE_FGhIjKLm3NoPQR",
                 product: { path: "fastspring-falcon", displayName: "FastSpring Falcon" },
             },
+            reasons: [
+                {
+                    id: "1",
+                    name: "cost",
+                    displayName: "Alternative",
+                    enabled: true,
+                    description: "I switched to a different product or needed missing features.",
+                },
+            ],
             cancelSurvey: {
                 reasonId: "6",
                 name: "alternative",

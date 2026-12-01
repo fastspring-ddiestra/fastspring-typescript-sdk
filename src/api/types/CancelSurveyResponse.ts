@@ -3,20 +3,23 @@
 import type * as FastSpring from "../index.js";
 
 /**
- * Response containing available cancel reasons for an active subscription.
+ * Cancel survey state of a subscription. For an active subscription the response has `reasons`
+ * (the cancel reasons to display); for a subscription that was already canceled it has
+ * `cancelSurvey` (the reason and feedback recorded at cancellation) instead.
  */
-export interface CancelSurveyReasonsResponse {
-    /** Language code used for localized reason fields. */
+export interface CancelSurveyResponse {
+    /** Language code used for localized reason fields, or used when the cancel survey was submitted. */
     language?: string | undefined;
     /** Site identifier for the subscription. */
     site?: string | undefined;
     /** Subscription and product metadata. */
-    subscription?: CancelSurveyReasonsResponse.Subscription | undefined;
-    /** List of cancel reasons configured for this subscription. */
-    reasons: FastSpring.CancelReason[];
+    subscription?: CancelSurveyResponse.Subscription | undefined;
+    /** List of cancel reasons configured for this subscription. Present only when the subscription is active. */
+    reasons?: FastSpring.CancelReason[] | undefined;
+    cancelSurvey?: FastSpring.CancelSurveyRecord | undefined;
 }
 
-export namespace CancelSurveyReasonsResponse {
+export namespace CancelSurveyResponse {
     /**
      * Subscription and product metadata.
      */

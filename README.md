@@ -1,11 +1,13 @@
 # Fastspring TypeScript Library
 
 [![fern shield](https://img.shields.io/badge/%F0%9F%8C%BF-Built%20with%20Fern-brightgreen)](https://buildwithfern.com?utm_source=github&utm_medium=github&utm_campaign=readme&utm_source=Fastspring%2FTypeScript)
+[![npm shield](https://img.shields.io/npm/v/@fs-ddiestra/dfs-sdk-typescript)](https://www.npmjs.com/package/@fs-ddiestra/dfs-sdk-typescript)
 
 The Fastspring TypeScript library provides convenient access to the Fastspring APIs from TypeScript.
 
 ## Table of Contents
 
+- [Installation](#installation)
 - [Reference](#reference)
 - [Usage](#usage)
 - [Environments](#environments)
@@ -25,6 +27,12 @@ The Fastspring TypeScript library provides convenient access to the Fastspring A
   - [Runtime Compatibility](#runtime-compatibility)
 - [Contributing](#contributing)
 
+## Installation
+
+```sh
+npm i -s @fs-ddiestra/dfs-sdk-typescript
+```
+
 ## Reference
 
 A full reference for this library is available [here](./reference.md).
@@ -34,7 +42,7 @@ A full reference for this library is available [here](./reference.md).
 Instantiate and use the client with the following:
 
 ```typescript
-import { FastSpringClient } from "./src/Client";
+import { FastSpringClient } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const client = new FastSpringClient({ username: "YOUR_USERNAME", password: "YOUR_PASSWORD" });
 await client.accounts.create({
@@ -51,7 +59,7 @@ await client.accounts.create({
 This SDK allows you to configure different environments for API requests.
 
 ```typescript
-import { FastSpringClient, FastSpringEnvironment } from "FastSpring";
+import { FastSpringClient, FastSpringEnvironment } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const client = new FastSpringClient({
     environment: FastSpringEnvironment.Production,
@@ -64,7 +72,7 @@ The SDK exports all request and response types as TypeScript interfaces. Simply 
 following namespace:
 
 ```typescript
-import { FastSpring } from "FastSpring";
+import { FastSpring } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const request: FastSpring.ListAccountsRequest = {
     ...
@@ -77,7 +85,7 @@ When the API returns a non-success status code (4xx or 5xx response), a subclass
 will be thrown.
 
 ```typescript
-import { FastSpringError } from "FastSpring";
+import { FastSpringError } from "@fs-ddiestra/dfs-sdk-typescript";
 
 try {
     await client.accounts.create(...);
@@ -98,7 +106,7 @@ try {
 This SDK supports direct imports of subpackage clients, which allows JavaScript bundlers to tree-shake and include only the imported subpackage code. This results in much smaller bundle sizes.
 
 ```typescript
-import { AccountsClient } from 'FastSpring/accounts';
+import { AccountsClient } from '@fs-ddiestra/dfs-sdk-typescript/accounts';
 
 const client = new AccountsClient({...});
 ```
@@ -108,7 +116,7 @@ const client = new AccountsClient({...});
 If you would like to send additional headers as part of the request, use the `headers` request option.
 
 ```typescript
-import { FastSpringClient } from "FastSpring";
+import { FastSpringClient } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const client = new FastSpringClient({
     ...
@@ -203,7 +211,7 @@ console.log(rawResponse.headers['X-My-Header']);
 The SDK supports logging. You can configure the logger by passing in a `logging` object to the client options.
 
 ```typescript
-import { FastSpringClient, logging } from "FastSpring";
+import { FastSpringClient, logging } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const client = new FastSpringClient({
     ...
@@ -287,7 +295,7 @@ The SDK provides a way for you to customize the underlying HTTP client / Fetch f
 unsupported environment, this provides a way for you to break glass and ensure the SDK works.
 
 ```typescript
-import { FastSpringClient } from "FastSpring";
+import { FastSpringClient } from "@fs-ddiestra/dfs-sdk-typescript";
 
 const client = new FastSpringClient({
     ...

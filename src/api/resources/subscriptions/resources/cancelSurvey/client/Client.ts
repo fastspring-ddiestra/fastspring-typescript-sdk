@@ -51,14 +51,14 @@ export class CancelSurveyClient {
     public retrieve(
         request: FastSpring.subscriptions.RetrieveCancelSurveyRequest,
         requestOptions?: CancelSurveyClient.RequestOptions,
-    ): core.HttpResponsePromise<FastSpring.subscriptions.RetrieveCancelSurveyResponse> {
+    ): core.HttpResponsePromise<FastSpring.CancelSurveyResponse> {
         return core.HttpResponsePromise.fromPromise(this.__retrieve(request, requestOptions));
     }
 
     private async __retrieve(
         request: FastSpring.subscriptions.RetrieveCancelSurveyRequest,
         requestOptions?: CancelSurveyClient.RequestOptions,
-    ): Promise<core.WithRawResponse<FastSpring.subscriptions.RetrieveCancelSurveyResponse>> {
+    ): Promise<core.WithRawResponse<FastSpring.CancelSurveyResponse>> {
         const { subscriptionId, lang } = request;
         const _queryParams: Record<string, unknown> = {
             lang: lang != null ? lang : undefined,
@@ -90,10 +90,7 @@ export class CancelSurveyClient {
             logging: this._options.logging,
         });
         if (_response.ok) {
-            return {
-                data: _response.body as FastSpring.subscriptions.RetrieveCancelSurveyResponse,
-                rawResponse: _response.rawResponse,
-            };
+            return { data: _response.body as FastSpring.CancelSurveyResponse, rawResponse: _response.rawResponse };
         }
 
         if (_response.error.reason === "status-code") {

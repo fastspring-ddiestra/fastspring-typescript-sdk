@@ -1,5 +1,12 @@
 {
     "name": "@fs-ddiestra/dfs-sdk-typescript",
+    "version": "2.0.0",
+    "private": false,
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/fastspring-ddiestra/fastspring-typescript-sdk.git"
+    },
+    "license": "Apache-2.0",
     "type": "commonjs",
     "main": "./dist/cjs/index.js",
     "module": "./dist/esm/index.mjs",
@@ -309,13 +316,7 @@
     },
     "sideEffects": false,
     "description": "TypeScript SDK for the FastSpring REST API",
-    "license": "Apache-2.0",
     "publishConfig": {
         "access": "public"
-    },
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/fastspring-ddiestra/fastspring-typescript-sdk.git"
-    },
-    "version": "1.0.0"
+    }
 }

@@ -148,6 +148,7 @@ describe("CodesClient", () => {
             "codes deleted": ["SUMMER10", "SUMMER20", "SUMMER30"],
             action: "delete coupon codes",
             result: "success",
+            error: "Coupon does not exist.",
         };
 
         server

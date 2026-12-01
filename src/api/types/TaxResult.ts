@@ -15,13 +15,5 @@ export interface TaxResult {
     /** Number of items evaluated in this group (pre-pagination). */
     totalGroupItems?: number | undefined;
     /** One entry per requested item (aligned to the input order within the group). */
-    items?: TaxResult.Items.Item[] | undefined;
-}
-
-export namespace TaxResult {
-    export type Items = Items.Item[];
-
-    export namespace Items {
-        export type Item = FastSpring.TaxResultItemSuccess | FastSpring.TaxResultItemError;
-    }
+    items?: FastSpring.TaxResultItem[] | undefined;
 }

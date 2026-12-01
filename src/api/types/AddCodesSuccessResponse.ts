@@ -19,14 +19,23 @@ export interface AddCodesSuccessResponse {
      *   after a write to confirm the stored codes.
      */
     codes?: string[] | undefined;
-    /** Indicates the operation succeeded. */
+    /**
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     */
     result?: AddCodesSuccessResponse.Result | undefined;
+    /** Why the operation failed. Present only when `result` is `error`. */
+    error?: string | undefined;
 }
 
 export namespace AddCodesSuccessResponse {
-    /** Indicates the operation succeeded. */
+    /**
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     */
     export const Result = {
         Success: "success",
+        Error: "error",
     } as const;
     export type Result = (typeof Result)[keyof typeof Result];
 }
