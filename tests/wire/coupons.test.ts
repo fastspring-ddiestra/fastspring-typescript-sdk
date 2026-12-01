@@ -848,6 +848,7 @@ describe("CouponsClient", () => {
             coupon: "summer-sale-2026",
             codes: ["SUMMER10", "SUMMER20", "SUMMER30"],
             result: "success",
+            error: "Coupon does not exist.",
         };
 
         server
@@ -987,7 +988,12 @@ describe("CouponsClient", () => {
             environment: server.baseUrl,
         });
 
-        const rawResponseBody = { coupon: "summer-sale-2026", action: "delete coupon", result: "success" };
+        const rawResponseBody = {
+            coupon: "summer-sale-2026",
+            action: "delete coupon",
+            result: "success",
+            error: "Coupon does not exist.",
+        };
 
         server
             .mockEndpoint()

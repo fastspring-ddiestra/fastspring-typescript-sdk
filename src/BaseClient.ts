@@ -65,7 +65,9 @@ export function normalizeClientOptions<T extends BaseClientOptions = BaseClientO
     const headers = mergeHeaders(
         {
             "X-Fern-Language": "JavaScript",
-            "User-Agent": "@fs-ddiestra/dfs-sdk-typescript/1.0.0",
+            "X-Fern-SDK-Name": "@fs-ddiestra/dfs-sdk-typescript",
+            "X-Fern-SDK-Version": "2.0.0",
+            "User-Agent": "@fs-ddiestra/dfs-sdk-typescript/2.0.0",
             "X-Fern-Runtime": core.RUNTIME.type,
             "X-Fern-Runtime-Version": core.RUNTIME.version,
         },

@@ -7,14 +7,23 @@ export interface DeleteCodesSuccessResponse {
     "codes deleted"?: string[] | undefined;
     /** The operation performed. */
     action?: string | undefined;
-    /** Indicates the operation succeeded. */
+    /**
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     */
     result?: DeleteCodesSuccessResponse.Result | undefined;
+    /** Why the operation failed. Present only when `result` is `error`. */
+    error?: string | undefined;
 }
 
 export namespace DeleteCodesSuccessResponse {
-    /** Indicates the operation succeeded. */
+    /**
+     * `success`, or `error` when the operation failed. These errors return `200 OK` with the
+     * reason in `error`: always check `result`.
+     */
     export const Result = {
         Success: "success",
+        Error: "error",
     } as const;
     export type Result = (typeof Result)[keyof typeof Result];
 }

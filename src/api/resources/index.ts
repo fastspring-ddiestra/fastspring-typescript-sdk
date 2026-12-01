@@ -14,7 +14,6 @@ export * as orders from "./orders/index.js";
 export * from "./orders/types/index.js";
 export * from "./products/client/requests/index.js";
 export * as products from "./products/index.js";
-export * from "./products/types/index.js";
 export * from "./quotes/client/requests/index.js";
 export * as quotes from "./quotes/index.js";
 export * from "./quotes/types/index.js";
