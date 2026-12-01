@@ -1,0 +1,130 @@
+# Publishing a GitHub release (the draft that release.yml created) publishes that version to npm with
+# trusted publishing (OIDC, no npm token): a pre-release goes to the npm "beta" tag, any other release
+# to "latest". After a stable release, main is merged back into beta.
+#
+# npm side: the package's Trusted Publisher must point to this repo, workflow publish.yml and
+# environment npm-publish.
+name: Publish
+
+on:
+  release:
+    types: [published]
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish # must match the package's Trusted Publisher on npm
+    permissions:
+      contents: write # the beta sync below pushes to beta
+      id-token: write # npm trusted publishing
+    steps:
+      - name: Checkout the release tag
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.event.release.tag_name }}
+          fetch-depth: 0 # the beta sync below merges main into beta
+
+      - name: Set up Node
+        uses: actions/setup-node@v5
+        with:
+          # setup-node v5 caches by package.json "packageManager" before pnpm is enabled; corepack enables it below.
+          package-manager-cache: false
+          node-version: "22"
+          registry-url: https://registry.npmjs.org
+
+      # Trusted publishing needs npm 11.5.1 or later.
+      - name: Update npm
+        run: npm install -g npm@11.6.2
+
+      - name: Enable pnpm
+        run: corepack enable
+
+      # Fern writes its own version into package.json and src/, computed from what's in the branch, not
+      # from the release tags. The tag holds the real one. Only the places that carry the SDK version are
+      # rewritten; a global search and replace could hit other text with the same digits. Recent Fern
+      # versions only put it in package.json and the User-Agent; src/version.ts and X-Fern-SDK-Version
+      # are rewritten when the generator emits them.
+      - name: Set the version from the release tag
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="${TAG#v}"
+
+          # Only the top-level "version" line; jq or npm pkg set would reformat or reorder the file.
+          node -e 'const fs = require("fs"); const f = "package.json"; fs.writeFileSync(f, fs.readFileSync(f, "utf8").replace(/"version":\s*"[^"]*"/, `"version": "${process.argv[1]}"`))' "$version"
+          sed -i -E "s#(\"User-Agent\": \"[^\"]*/)[^\"/]*\"#\1${version}\"#" src/BaseClient.ts
+          if [ -f src/version.ts ]; then
+            sed -i -E "s/(export const SDK_VERSION = \")[^\"]*\"/\1${version}\"/" src/version.ts
+            grep -qF "SDK_VERSION = \"${version}\"" src/version.ts
+          fi
+          if grep -q '"X-Fern-SDK-Version"' src/BaseClient.ts; then
+            sed -i -E "s/(\"X-Fern-SDK-Version\": \")[^\"]*\"/\1${version}\"/" src/BaseClient.ts
+            grep -qF "\"X-Fern-SDK-Version\": \"${version}\"" src/BaseClient.ts
+          fi
+
+          test "$(node -p "require('./package.json').version")" = "$version"
+          grep -qE "\"User-Agent\": \"[^\"]*/${version//./\\.}\"" src/BaseClient.ts
+          echo "Publishing version ${version}"
+
+      - name: Install and build
+        run: |
+          pnpm install
+          pnpm build
+
+      - name: Publish to npm
+        env:
+          PRERELEASE: ${{ github.event.release.prerelease }}
+        run: |
+          if [ "$PRERELEASE" = "true" ]; then
+            npm publish --access public --tag beta
+          else
+            npm publish --access public --tag latest
+          fi
+
+      # After a stable release, beta must see its tag so the next beta version is computed from it.
+      # Pushed with GITHUB_TOKEN, so it doesn't start another release run.
+      - name: Bring the stable release back to beta
+        if: ${{ !github.event.release.prerelease }}
+        run: |
+          git fetch origin main beta
+          # --force drops the version stamped into package.json and src/ for the publish.
+          git checkout --force -B beta origin/beta
+          # -s ours records main (and its release tag) as merged into beta without changing any beta
+          # file, so semantic-release on beta sees the stable tag and computes the next beta from it
+          # (e.g. 1.2.0-beta.1). It can't conflict.
+          git -c user.name="github-actions[bot]" -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+            merge --no-edit -s ours origin/main
+          git push origin beta
+
+  notify-slack:
+    name: Notify Slack
+    needs: [publish]
+    if: ${{ !cancelled() && (contains(needs.*.result, 'failure') || contains(needs.*.result, 'success')) }}
+    runs-on: ubuntu-latest
+    permissions: {}
+    steps:
+      - name: Post to Slack
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+          FAILED: ${{ contains(needs.*.result, 'failure') }}
+          WORKFLOW: ${{ github.workflow }}
+          REPO: ${{ github.repository }}
+          REF: ${{ github.event.pull_request.html_url || github.event.release.html_url || github.ref_name }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then
+            echo "SLACK_WEBHOOK_URL is not set; skipping the notification."
+            exit 0
+          fi
+
+          if [ "$FAILED" = "true" ]; then
+            text=":x: *${WORKFLOW}* failed in \`${REPO}\` (${REF}). <${RUN_URL}|See the run>"
+          else
+            text=":white_check_mark: *${WORKFLOW}* passed in \`${REPO}\` (${REF}). <${RUN_URL}|See the run>"
+          fi
+
+          jq -n --arg text "$text" '{text: $text}' | curl -sS -f -X POST -H "Content-Type: application/json" --data @- "$SLACK_WEBHOOK_URL"
